@@ -178,4 +178,3 @@ be updated, replaced, or obsoleted and must not be represented as an endorsed W3
 Attribution-NonCommercial-NoDerivatives (CC BY-NC-ND). Its NoDerivatives and NonCommercial terms
 are incompatible with adapting it into this MIT-licensed knowledge base. No content from that file
 is copied, derived, adapted, paraphrased, or cited in the consideration files.
-
