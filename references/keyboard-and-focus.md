@@ -28,3 +28,5 @@ Native Controls liefern erwartete Tasteninteraktion. Für zusammengesetzte Widge
 Keyboard-Event-Simulation ersetzt keinen manuellen Test. Prüfe System- und Browserkonventionen, besonders auf macOS. Ein Fokus-Trap ist nur in einem tatsächlich modalen Kontext angemessen; Hintergrundinhalte müssen dann auch visuell und programmatisch inaktiv sein.
 
 Unterscheide Fokus-Sichtbarkeit von Fokus-Verdeckung: Ein sichtbarer Indikator betrifft WCAG 2.4.7. WCAG 2.4.11 verlangt auf Level AA, dass die fokussierte Komponente nicht vollständig durch autorenseitigen Inhalt verdeckt wird. Prüfe Sticky Header, Footer, Cookie-Hinweise und nicht-modale Overlays bei verschiedenen Viewports.
+
+Aufgabenbezogene Ergänzung: [Sprachsteuerung und alternative Eingaben](access-contexts.md#sprachsteuerung-und-alternative-eingaben).

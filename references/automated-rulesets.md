@@ -2,6 +2,8 @@
 
 > Quellen- und Adapterstand zuletzt fachlich geprüft: 13. September 2026. Der mitgelieferte axe-core-Adapter wurde mit Version 4.13.0 geprüft.
 
+In dieser Datei bezeichnet ACT ausschließlich **W3C Accessibility Conformance Testing / ACT Rules**. Microsofts [Accessibility Considerations Toolkit](act-sources.md) ist kein Ruleset-Adapter. Bestehende Profil- und Adapter-IDs bleiben unverändert.
+
 ## Zweck und Grenze
 
 Ein automatisiertes Ruleset ist ein Werkzeugprofil, keine eigenständige Norm und kein Konformitätsnachweis. Der a11y-copilot trennt deshalb vier Ebenen:

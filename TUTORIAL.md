@@ -1,10 +1,18 @@
 # So nutzt du den a11y-copilot
 
-Der a11y-copilot ist kein automatisches Prüfprogramm. Du gibst einer KI seine Anweisungen und Quellen zusammen mit einer klaren Aufgabe. Die KI hilft bei der Antwort; danach prüfst du das Ergebnis im echten Produkt.
+Mit dem a11y-copilot gibst du deiner KI Fachwissen und Quellen für eine konkrete Frage zur Barrierefreiheit mit. Du kannst die Dokumente auch selbst lesen. Die KI kann dir beim Planen, Verbessern und Prüfen helfen. Der Copilot startet selbst keine Tests; ob eine vorgeschlagene Änderung hilft, prüfst du anschließend im echten Produkt.
 
 ## Schritt 1 von 5: Sag, was du brauchst
 
 Zum Beispiel: Prüfe dieses Formular. Oder: Verbessere diese Fehlermeldung. Eine Aufgabe pro Chat ist am einfachsten.
+
+Du kannst auch bei einer Alltagssituation anfangen:
+
+- Kann jemand das Formular per Sprachsteuerung ausfüllen und Fehler korrigieren?
+- Kann jemand den Antrag nach einer Pause fortsetzen, ohne Angaben neu eingeben zu müssen?
+- Sind Preise und Zeiträume so erklärt, dass sich zwei Angebote vergleichen lassen?
+
+Weitere Fragen findest du in [Aufgaben und Zugangsweisen](references/access-contexts.md). Beschreibe die konkrete Situation; aus Screenreader-Nutzung, Vergrößerung oder Eingabetempo lässt sich keine Diagnose ableiten.
 
 ## Schritt 2 von 5: Kopiere das Startpaket
 

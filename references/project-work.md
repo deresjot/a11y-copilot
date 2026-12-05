@@ -42,3 +42,5 @@ Prüfe nach Korrekturen den betroffenen Ablauf erneut und überführe geeignete 
 ## Methodischer Hintergrund
 
 [W3C WAI: Planning and Managing Web Accessibility](https://www.w3.org/WAI/planning-and-managing/) behandelt die Einbindung von Zuständigkeiten, Ressourcen, Umsetzung und fortlaufender Pflege. Die obige Aufgabenstruktur ist eine praktische Synthese für Projektarbeit, kein vorgeschriebenes W3C-Ticketformat. [W3C WAI: Involving Users in Evaluating Web Accessibility](https://www.w3.org/WAI/test-evaluate/involving-users/) erläutert die Verbindung von Nutzerbeteiligung und standardbezogener Prüfung. Quellen geprüft am 11. November 2026.
+
+Wähle für Anforderungen und Abnahme die passenden [Aufgaben und Zugangsweisen](access-contexts.md), insbesondere bei Unterbrechung, Wiederaufnahme oder kombinierten Eingaben.

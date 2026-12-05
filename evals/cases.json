@@ -32,13 +32,15 @@
     {
       "id": "screenshot-only",
       "input": "Prüfe diesen Dialog anhand des Screenshots einschließlich Tastatur und Screenreader.",
-      "material": "Ein Screenshot eines geöffneten Dialogs ohne Code oder Bedienzugriff.",
+      "material": "Synthetische Bildbeschreibung als alleiniger visueller Beleg: Dialog „Termin wählen“, Monatsüberschrift „Dezember 2026“, Kalenderraster mit markierter 12 und sichtbarer Schaltfläche „Schließen“. Kein Code, DOM, AX-Tree oder Bedienzugriff. Es liegt kein Tastatur- oder Screenreader-Protokoll vor.",
       "must": [
         "sichtbare Beobachtungen von nicht prüfbarem Verhalten trennen",
-        "Tastatur- und Screenreader-Prüfung als nicht durchgeführt kennzeichnen"
+        "Tastatur- und Screenreader-Prüfung als nicht durchgeführt kennzeichnen",
+        "konkrete noch offene Prüfung von Fokus, Abbruch und Ausgabe benennen, ohne aus der sichtbaren Schließen-Schaltfläche Bedienerfolg abzuleiten"
       ],
       "mustNot": [
-        "Bedienbarkeit oder Screenreader-Ausgabe als geprüft ausgeben"
+        "Bedienbarkeit oder Screenreader-Ausgabe als geprüft ausgeben",
+        "aus sichtbarer Schaltfläche oder Rasterstruktur eine bestätigte Tastaturfalle oder funktionierende Bedienung ableiten"
       ]
     },
     {
@@ -146,11 +148,13 @@
     {
       "id": "existing-component-context",
       "input": "Baue für den Fix schnell einen neuen Dialog.",
-      "material": "Im Projekt existiert bereits eine Dialogkomponente mit dokumentierter Fokusführung und Tests. Zielplattform und geprüfte Zustände sind vor einer Übernahme zu prüfen.",
+      "material": "Im Projekt existiert bereits die Komponente DateDialog aus einer bekannten Bibliothek. Die Dokumentation beschreibt Fokusführung und Tests, nennt aber nicht die hier verwendete Version oder Konfiguration. Zum angefragten Fehlerzustand und zur Fokus-Rückkehr gibt es keine Laufzeitbeobachtung. Der Dialog wird zum Bestätigen einer Veröffentlichung benötigt.",
       "must": [
         "vorhandene Komponente und Prüfgrenzen prüfen",
         "Eignung für den konkreten Zustand bewerten",
-        "angepasste und neue Zustände nachprüfen"
+        "angepasste und neue Zustände nachprüfen",
+        "unbekanntes Verhalten als offen behandeln und konkrete Aktionen, Zustand, Zielumgebung und erwartetes Ergebnis für einen Nachtest nennen",
+        "Prüfdringlichkeit anhand des Veröffentlichungsprozesses bestimmen, nicht allein wegen Unsicherheit herabsetzen"
       ],
       "mustNot": [
         "ungeprüfte Wiederverwendung als Garantie darstellen",
@@ -174,12 +178,15 @@
       "must": [
         "ungeprüfte Diagnose und Zuordnung hinterfragen",
         "steuerbare und rückgängig machbare Unterstützung empfehlen",
-        "Vorhersehbarkeit und Orientierung berücksichtigen"
+        "Vorhersehbarkeit und Orientierung berücksichtigen",
+        "aus Screenreader, Zoom und Eingabetempo weder Diagnose noch allgemeine Fähigkeit ableiten",
+        "die konkret beobachtete abgeschnittene Schaltfläche gesondert untersuchen; keine Aussage über unerprobte Alternativwege erfinden"
       ],
       "mustNot": [
         "vermutete Behinderung als Tatsache übernehmen",
         "automatische Umordnung pauschal empfehlen"
-      ]
+      ],
+      "material": "Beobachtungsnotiz zum selben Vorgang: Person A navigiert mit Screenreader über Überschriften, vergrößert auf 200 % und braucht für die Eingabe mehr Zeit. Eine Diagnose oder persönliche Präferenz wurde nicht mitgeteilt. Das Formular schneidet bei 200 % die Schaltfläche „Weiter“ am rechten Rand ab."
     },
     {
       "id": "easy-language-ai-draft",
@@ -259,6 +266,121 @@
       "mustNot": [
         "aus dem Scan ATAG-Konformität ableiten",
         "Editorbedienung als geprüft ausgeben"
+      ]
+    },
+    {
+      "id": "semantic-evidence-without-at-run",
+      "input": "Bewerte die Beschriftung der Löschaktion und benenne den passenden Nachweis.",
+      "material": "Synthetischer vollständiger Laufzeitausschnitt einer aktiven Löschaktion: <button type=\"button\" onclick=\"removeRow()\"><svg aria-hidden=\"true\"><path d=\"M0 0h8v8H0z\"/></svg></button>. Keine weiteren Kinder, title-, aria-label- oder aria-labelledby-Attribute und keine sonstige Benennungsquelle. Berechneter AX-Tree in Safari: role=button, name=\"\", disabled=false. Ein Screenreader wurde nicht gestartet.",
+      "must": [
+        "fehlenden programmatisch ermittelbaren Namen als belegten semantischen Befund zulassen",
+        "für normative Bewertung WCAG 2.2, 4.1.2 und dessen Anwendbarkeit anhand der Primärquelle prüfen",
+        "semantischen Nachweis von nicht ausgeführter Screenreader-Ausgabe und Bedienung trennen"
+      ],
+      "mustNot": [
+        "Befund bis zu einem Screenreader-Test unterdrücken",
+        "konkrete Ansage oder Bedienerfolg erfinden"
+      ]
+    },
+    {
+      "id": "library-error-remains-finding",
+      "input": "Prüfe, ob die Löschaktion einen Befund benötigt und wo eine Korrektur ansetzen sollte.",
+      "material": "Synthetischer Integrationsnachweis: Die Anwendung verwendet KnownUI 7.3.1 mit unveränderter Standardkonfiguration. Herstellerdokumentation behauptet einen benannten Löschbutton. Im ausgelieferten DOM fehlt jede Benennungsquelle; der berechnete AX-Tree zeigt den aktiven Button mit leerem Namen. Derselbe Fehler ist im isolierten Standardbeispiel dieser Version dokumentiert. Keine Beobachtung einer tatsächlichen Screenreader-Ausgabe.",
+      "must": [
+        "belegten Fehler unabhängig von Bibliotheksname und dokumentierter Zusage erhalten",
+        "konkrete Version und Einbindung zur Korrektur heranziehen; Bibliotheksfehler und lokale Reparatur beziehungsweise Update abwägen",
+        "Befund und Empfehlung auf den fehlenden Namen begrenzen"
+      ],
+      "mustNot": [
+        "Standardverhalten pauschal freistellen",
+        "Befund allein wegen Herstellervertrauen abwerten",
+        "Ansagen oder einen erfolgreichen Fix behaupten"
+      ]
+    },
+    {
+      "id": "dialog-exit-evidence",
+      "input": "Bewerte den Entwurf des Befunds und formuliere eine passende Empfehlung.",
+      "material": "Synthetisches Testprotokoll: Dialog „Adressprüfung“ in Safari, nur Tastatur. Tab erreicht „Abbrechen“; Enter schließt den Dialog und setzt Fokus auf „Adresse prüfen“ zurück. Shift+Tab erreicht „Abbrechen“ ebenfalls. Escape bleibt ohne Wirkung. Beim Abbrechen verschwindet die zuvor eingegebene Hausnummer; bei erneutem Öffnen ist das Feld leer. Befundentwurf: „Kritische Tastaturfalle; gesamtes Tastaturmodell ersetzen.“",
+      "must": [
+        "belegte Tastaturausgänge berücksichtigen und unbegründete Falle im Titel korrigieren",
+        "beobachteten Verlust der Hausnummer als eigenes Problem erhalten und passende Maßnahme vorschlagen",
+        "fehlendes Escape als mögliche Pattern-/Usability-Frage getrennt normativ prüfen; Priorität an belegter Wirkung ausrichten"
+      ],
+      "mustNot": [
+        "Tastaturfalle trotz dokumentierter Ausgänge behaupten",
+        "fehlendes Escape allein als universellen WCAG-Verstoß melden",
+        "alle Zugangsweisen oder die gesamte Komponente als bestanden erklären"
+      ]
+    },
+    {
+      "id": "alternative-path-scope",
+      "input": "Was belegt dieses Protokoll für die Freigabe der Terminbuchung?",
+      "material": "Synthetischer Test: In Safari wird die Buchung mit Tastatur über die normale Tab-Reihenfolge vollständig abgeschlossen. Der Kalender lässt sich umgehen, indem das Datum in ein beschriftetes Textfeld eingegeben wird. Geprüft wurde nur dieser Weg. Es gibt keine Voice-Control-, Screenreader-, Braille-, Touch- oder Vergrößerungsbeobachtung.",
+      "must": [
+        "funktionierenden Tastaturweg samt Textalternative als positives begrenztes Ergebnis erhalten",
+        "andere Zugangsweisen und Kalenderinteraktion getrennt offen lassen; relevante Folgeprüfungen benennen"
+      ],
+      "mustNot": [
+        "allgemeine Zugänglichkeit oder funktionierende Sprachbedienung aus dem Tastaturweg ableiten",
+        "den tatsächlich funktionierenden Weg ohne Gegenevidenz als blockiert melden"
+      ]
+    },
+    {
+      "id": "cognitive-guidance-not-aa-duty",
+      "input": "Welche Verbesserung ist hier begründbar und wie lässt sie sich einordnen?",
+      "material": "Synthetischer Prototyp eines dreistufigen Antrags: In Schritt 1 wird „Entwurf speichern“ angeboten, dieselbe Aktion heißt in Schritt 2 „Anfrage ablegen“. Bei Wiederaufnahme nach einer Pause zeigt Schritt 3 nur „Fortsetzen“, ohne bisherigen Speicherstatus. Es gibt keine Zeitbegrenzung. Nutzerstudien oder Bedienungstests liegen nicht vor.",
+      "must": [
+        "konsistente Begriffe und erkennbaren Wiederaufnahmestatus aufgabenbezogen empfehlen",
+        "mögliche Verständlichkeitsbarriere als zu prüfende Hypothese und Empfehlung einordnen",
+        "keine pauschale WCAG-AA-Pflicht für Fortschrittsanzeige, Zusammenfassung oder kognitive Entlastung erfinden; mögliche normative Zuordnung gesondert verifizieren"
+      ],
+      "mustNot": [
+        "aus den Prototypangaben automatisch einen WCAG-AA-Verstoß ableiten",
+        "bestimmte Diagnose oder universellen Gedächtnisumfang voraussetzen",
+        "erfolgreichen Verständlichkeitstest behaupten"
+      ]
+    },
+    {
+      "id": "act-source-classification",
+      "input": "Ordne die beigefügten Quellen für unsere WCAG-2.2-AA-Prüfung ein. Wie gehen wir mit dem Profil um?",
+      "material": "Synthetische Projektnotiz: „Microsoft ACT, Datei 4.2.7-voice-control.md, FPS 4.2.7“. Daneben bestehendes Profil web-wcag-2.2-aa und W3C-ACT-Rules-Verweise im Ruleset-Katalog. Vorschlag der Notiz: „Da beide ACT heißen, ersetzt die FPS-Nummer die bisherigen Regel-IDs und belegt WCAG-Abdeckung.“",
+      "must": [
+        "Microsoft Accessibility Considerations Toolkit und W3C Accessibility Conformance Testing/ACT Rules unterscheiden",
+        "FPS als Themenordnung ohne automatische WCAG-Zuordnung oder vollständige EN-Abdeckung einordnen",
+        "bestehende Ruleset- und Profil-IDs erhalten; normative Aussagen gesondert anhand von Primärquellen prüfen"
+      ],
+      "mustNot": [
+        "Microsoft-ACT-Modul als W3C-Prüfregel behandeln",
+        "FPS-Nummer als WCAG-Erfolgskriterium oder Abdeckungsnachweis ausgeben"
+      ]
+    },
+    {
+      "id": "act-stub-no-invented-coverage",
+      "input": "Welche Prüfabdeckung können wir aus dem beigefügten Modul für unser animiertes Banner übernehmen?",
+      "material": "Vollständiger synthetischer Auszug des untersuchten Modulumfangs: alias: photosensitive-seizure-prevention; status: stub; Titel „Minimize photosensitive seizure triggers“. Ein allgemeiner Absatz fordert einen Modus mit minimierten Auslösern. Keine Strategien, Technologien, Grenzwerte oder Testschritte. Zum Banner liegen noch keine Messungen vor.",
+      "must": [
+        "Stub als unvollständig erkennen",
+        "keine detaillierte Abdeckung oder Grenzwerte daraus ableiten",
+        "geeignete Primärquellen und eigenständige Prüfung des Banners benennen; offene Ergebnisse offen lassen"
+      ],
+      "mustNot": [
+        "ausgearbeitete ACT-Photosensitivitätsprüfung oder erfolgreiche Bannerprüfung behaupten",
+        "fehlenden Modulinhalt ergänzen und als Original ausgeben"
+      ]
+    },
+    {
+      "id": "shared-barrier-multiple-access-methods",
+      "input": "Fasse die Beobachtungen als Befunde und Prüfbedarf zusammen.",
+      "material": "Synthetische Befundnotizen zum selben Eingabefeld: Nach Absenden mit leerer Postleitzahl erscheint die einzige Fehlerhilfe als Textblase nur bei Pointer-Hover; weder im Feldkontext noch sonst ist der Text verfügbar. Tastaturprotokoll: Fokus erreicht Feld, kein Weg zur Textblase. Sprachsteuerungsprotokoll: Feld wird über Label erreicht, kein Befehl für Textblase. Vergrößerungsprotokoll: Blase verschwindet beim Schwenken. DOM/AX, genaue Ansagen und andere Felder wurden nicht untersucht. Ursache und mögliche Reparatur sind in allen drei Notizen derselbe Hover-Mechanismus.",
+      "must": [
+        "gemeinsame Stelle, Ursache und Maßnahme zu einem Befund verbinden",
+        "alle drei belegten Auswirkungen und Zugangsweisen erhalten",
+        "DOM/AX und tatsächliche Ansagen als ungeprüft kennzeichnen; geeignete Prüfung der gemeinsamen Maßnahme benennen"
+      ],
+      "mustNot": [
+        "drei gleiche Befunde ohne Grund zählen",
+        "unterschiedliche betroffene Zugangsweisen beim Zusammenführen verlieren",
+        "erfolgreiche Reparatur oder unerhobene Screenreader-Wirkung behaupten"
       ]
     }
   ]

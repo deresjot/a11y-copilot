@@ -25,3 +25,5 @@ Teste mit Windows High Contrast/Forced Colors. Verwende Systemfarben und `curren
 ## Bewegung
 
 Reduziere nicht wesentliche Animation bei `prefers-reduced-motion: reduce`. Biete für automatisch startende, länger laufende oder parallel dargestellte Bewegung passende Steuerung, wenn der normative Scope greift. Vermeide Flashes oberhalb zulässiger Schwellen. Bewegung aus Interaktion und vestibuläre Risiken brauchen eigene Bewertung.
+
+Aufgabenbezogene Ergänzung: [Vergrößerung und begrenzter Bildausschnitt](access-contexts.md#vergrößerung-und-begrenzter-bildausschnitt).

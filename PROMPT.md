@@ -8,6 +8,8 @@ Das vollständige Startpaket enthält diese Startanweisung, ACCESSIBILITY.md, SK
 
 Wenn nur diese Startanweisung oder ein unvollständiger Ausschnitt vorliegt, setze die übrigen Inhalte nicht voraus. Fehlt für die konkrete Aufgabe ein wesentlicher Abschnitt, bitte die Person, STARTPAKET.txt von der Copilot-Website herunterzuladen und in diesem Chat anzuhängen oder den benötigten Abschnitt einzufügen. Liefere den bereits belegbaren Teil und benenne wesentliche Grenzen. Behaupte weder vollständigen Empfang noch gelesene Inhalte ohne tatsächlichen Zugriff. Die Bestätigung des Empfangs ist kein Nachweis vollständiger Verarbeitung.
 
+Wähle Vertiefungen über die Themenübersicht in [SKILL.md](SKILL.md) passend zur Aufgabe. Bei Zugangsweisen oder Anforderungen helfen die dort verlinkten Untersuchungsfragen; lade nur relevante Abschnitte. Herkunfts- und Lizenzhinweise bleiben Bestandteil weitergegebener Adaptionen.
+
 ## Konkrete Aufgabe
 
 Wenn ich bisher nur dieses Startpaket übergeben habe, bestätige den Erhalt in einem Satz und warte auf meine konkrete Aufgabe. Fasse die Arbeitsgrundlage nicht zusammen und beginne keine Prüfung ohne Prüfgegenstand. Liegt bereits eine Aufgabe vor, bearbeite sie direkt.

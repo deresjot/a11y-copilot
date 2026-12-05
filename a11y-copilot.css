@@ -120,7 +120,7 @@
   .document-error { display: grid; align-content: start; gap: 1rem; }
   .document-error p { margin: 0; }
   .document-error-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-  .markdown-dialog-body { overflow: auto; padding: clamp(1.25rem, 4vw, 3rem); overscroll-behavior: contain; }
+  .markdown-dialog-body { overflow: auto; overflow-wrap: anywhere; padding: clamp(1.25rem, 4vw, 3rem); overscroll-behavior: contain; }
   .markdown-dialog-body > :first-child { margin-top: 0; }
   .markdown-dialog-body h1, .markdown-dialog-body h2, .markdown-dialog-body h3, .markdown-dialog-body h4 { max-width: 100%; margin: 2.5rem 0 1rem; text-wrap: wrap; }
   .markdown-dialog-body h1 { font-size: clamp(2rem, 5vw, 3.5rem); }

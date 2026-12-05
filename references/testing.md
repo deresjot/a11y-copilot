@@ -6,6 +6,7 @@ Diese Referenz übersetzt WCAG 2.2 in eine eigenständige, handhabbare Prüfstru
 
 - [Scope und Stichprobe](#scope-und-stichprobe)
 - [Änderungen und Nutzungspfade](#änderungen-und-nutzungspfade)
+- [Evidenz und Aussagegrenzen](#evidenz-und-aussagegrenzen)
 - [Prüfstatus](#prüfstatus)
 - [Prüfreihenfolge](#prüfreihenfolge)
 - [Werkzeugunabhängige Prüfroutinen](#werkzeugunabhängige-prüfroutinen)
@@ -35,6 +36,30 @@ Beschreibe für einen relevanten Nutzungspfad:
 Bei einer Änderung teste bekannte Befunde gezielt nach. Erfasse zusätzlich neu erzeugte und betroffene bestehende Komponenten: Eine neue Bestätigung kann den Ausgangsbefund beheben und zugleich unbeschriftete Fokusziele oder neue Tastaturprobleme einführen. Prüfe diese Oberfläche eigenständig und beziehe vergleichbare bestehende Komponenten ein, soweit die Änderung sie betrifft. Automatische Tests und Code-Inspektion belegen keine tatsächlich ausgeführte Screenreader-Prüfung. Für native Apps wähle passende Plattformkomponenten und assistive Technologien; Web-Ergebnisse sind nicht ohne Prüfung übertragbar.
 
 Automatisiere passende Abläufe über Rollen und zugängliche Namen. DOM-Selektoren bleiben für technische Zustandskontrollen sinnvoll, ersetzen aber keine Prüfung der nutzbaren Semantik. Ein programmatisches Aktivieren allein belegt keine Tastaturbedienung. [UCDL](https://ucdl.org/) beschreibt einen optionalen Ansatz für lesbare Nutzungspfade und deren Automatisierung. Es ist kein W3C-Standard und kein vollständiger Konformitätsnachweis. Prüfe Spezifikation, Runner und Mehrwert in einem Pilot, bevor eine zusätzliche Abhängigkeit eingeführt wird.
+
+## Evidenz und Aussagegrenzen
+
+Wähle die Evidenz nach der zu belegenden Aussage, nicht nach einer pauschalen Rangfolge:
+
+| Material | Kann belegen | Belegt allein nicht |
+| --- | --- | --- |
+| Screenshot | Sichtbare Inhalte und Darstellung des aufgenommenen Zustands | Semantik, Fokusverlauf, Tastaturbedienung oder tatsächliche Ansagen |
+| Quellcode | Implementierte Struktur und Logik im untersuchten Ausschnitt; eindeutige Fehler bei hinreichendem Kontext | Tatsächlichen Laufzeitzustand einschließlich Änderungen durch Skripte oder Plattformverhalten |
+| Laufzeit-DOM | Vorhandene Elemente, Attribute und Beziehungen im erfassten Zustand | Berechneten Namen in allen Fällen oder ausgeführte Bedienung |
+| Berechneter Accessibility Tree | Exponierte Namen, Rollen, Zustände und Beziehungen der dokumentierten Browserumgebung | Wortlaut, Reihenfolge oder Zeitpunkt einer Screenreader-Ansage |
+| Ausgeführter Bedienungstest | Beobachtete Aktionen, Fokusverläufe und Ergebnisse im dokumentierten Pfad | Andere Zustände, Zugangsweisen oder Browser-/AT-Kombinationen |
+
+Beispiel: Ein aktiver Löschbutton enthält nur ein dekoratives, aus der AX-Ausgabe entferntes SVG, hat keine Benennungsquelle und erscheint im berechneten Tree als `button` mit leerem Namen. Das ist geeignete Evidenz für den fehlenden programmatischen Namen; ein zusätzlicher Screenreader-Lauf ist keine Voraussetzung dieses Befunds. Ob ein bestimmter Screenreader „Taste“, „Button“ oder etwas anderes sagt, ist damit nicht getestet. Eine normative Einordnung prüft die Anwendbarkeit von [WCAG 2.2, 4.1.2](https://www.w3.org/TR/WCAG22/#name-role-value) in der Primärquelle.
+
+Bei unbekanntem Verhalten benenne Element, Zustand, offene Annahme, konkrete Aktion, benötigte Umgebung und entscheidendes erwartetes Ergebnis. Behalte mögliche Folgen und Gewissheit getrennt: Ein möglicherweise blockierter Kernprozess kann dringend zu prüfen sein, auch wenn noch kein bestätigter Befund vorliegt. Die Marke eines Designsystems ist kein Gegenbeleg zu einer dokumentierten Abweichung.
+
+Prüfe vor Ausgabe eines Befunds Titel, beobachtete Auswirkung, Priorität und Maßnahme gemeinsam. Ein Dialog mit dokumentiert nutzbarem Tastaturausgang ist auf dieser Grundlage keine Tastaturfalle; eine andere belegte Störung wie verlorene Eingaben bleibt erhalten. Fehlendes Escape allein begründet keinen universellen WCAG-Verstoß. Ein getesteter Ausgang belegt nur diesen Pfad. Für [WCAG 2.1.2](https://www.w3.org/TR/WCAG22/#no-keyboard-trap) sind die tatsächlichen Tastaturwege und gegebenenfalls nötige Hinweise maßgeblich.
+
+Eine übersprungene Überschriftenebene ist nicht allein Beweis einer verletzten Informationsbeziehung. Vergleiche Inhalt, sichtbare Hierarchie und programmatische Struktur, bevor du [WCAG 1.3.1](https://www.w3.org/TR/WCAG22/#info-and-relationships) zuordnest. Trenne normative Verstöße, Usability-Probleme und Best Practices; alle können Maßnahmen begründen.
+
+Bei mehreren Perspektiven gemeinsame Ursache, Stelle und Maßnahme einmal berichten, belegte Auswirkungen je Zugangsweise erhalten und offene Auswirkungen kennzeichnen. Unterschiedliche Ursachen nicht nur wegen desselben Elements zusammenziehen. Aufgabenfragen dazu stehen unter [Wechselwirkungen](access-contexts.md#wechselwirkungen-und-gemeinsame-befunde).
+
+Methodische Adaption: [ACT-Quellenstand](act-sources.md), mit [MIT-Hinweis](act-notices.md). Die Hauptregeln bleiben in ACCESSIBILITY.md.
 
 ## Prüfstatus
 

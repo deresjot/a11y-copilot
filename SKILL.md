@@ -17,6 +17,8 @@ Bestimme vor der Normauswahl, ob Webinhalt, Non-Web-Dokument, Software oder ande
 
 Lies anschließend nur die Referenzen und Patterns, die für den Prüfgegenstand relevant sind:
 
+- Sprachsteuerung, alternative Eingaben, nichtvisuelle Nutzung, Vergrößerung, Unterbrechung/Wiederaufnahme, Sprach- oder Zahlenverständnis: passende Abschnitte aus [Aufgaben und Zugangsweisen](references/access-contexts.md); nach konkreten Auslösern auswählen, nicht pauschal alle Themen laden
+- Herkunft, Update oder Lizenz der ACT-Adaption: [Quellenstand](references/act-sources.md) und [Hinweise](references/act-notices.md)
 - KI-Hilfen, adaptive Oberflächen, KI-Inhalte, Datenweitergabe oder Benchmarks: [KI und Selbstbestimmung](references/ai-and-self-determination.md)
 - Autorensysteme, CMS, Redaktionsoberflächen, ATAG oder Softwarebedienung: [Autorensysteme und Software](references/authoring-tools.md)
 - Anforderungen, UX-Konzeption, Gestaltung, Entwicklung, Projektsteuerung oder Priorisierung: [Projektarbeit](references/project-work.md)
@@ -24,7 +26,7 @@ Lies anschließend nur die Referenzen und Patterns, die für den Prüfgegenstand
 - Normstatus, WCAG, EN, BITV oder Recht: [Standards](references/standards.md)
 - KI-Prüflauf, automatisierte Qualitätssicherung oder Regressionstests: [KI-Prüflauf Barrierefreiheit](references/ai-test-run.md) und [Testing](references/testing.md)
 - vollständiger Test, Auditplanung oder Befundbericht: [Testing](references/testing.md)
-- automatisierte Regelprofile, axe-core, ACT, EN 301 549 oder Versionswechsel: [Automatisierte Rulesets](references/automated-rulesets.md) und [`rulesets/catalog.json`](rulesets/catalog.json)
+- automatisierte Regelprofile, axe-core, W3C ACT Rules, EN 301 549 oder Versionswechsel: [Automatisierte Rulesets](references/automated-rulesets.md) und [`rulesets/catalog.json`](rulesets/catalog.json)
 - DOM, Überschriften, Landmarken, Listen, Links oder Tabellen: [Semantik](references/semantics-and-structure.md)
 - Tastatur, Fokus, Shortcuts oder Overlays: [Tastatur und Fokus](references/keyboard-and-focus.md)
 - Labels, Validierung, Authentifizierung oder Live-Meldungen: [Formulare, Fehler und Status](references/forms-errors-and-status.md)

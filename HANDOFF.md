@@ -1,5 +1,11 @@
 # Übergabe: a11y-copilot
 
+Release 0.2.28 vom 5. Dezember 2026: Ausgewählte Microsoft-ACT-Ansätze ergänzen [Aufgaben und Zugangsweisen](references/access-contexts.md) und die Evidenzprüfung. [Quellenstand](references/act-sources.md) und [Lizenzhinweise](references/act-notices.md) gehören zu Bundle und Distribution. Keine vollständige ACT-Integration oder Community-Validierung; neue Modellgegenproben sind nicht ausgeführt. Die fachliche Hauptquelle bleibt ACCESSIBILITY.md; PROMPT.md und SKILL.md steuern die Auswahl.
+
+Die Gegenproben umfassen nun 28 Fälle. Für Modellläufe dürfen die Bewertungserwartungen aus `evals/` nicht im Testkontext stehen; das unveränderte vollständige Startpaket ist deshalb dafür ungeeignet. Der Dokumentdialog erhält Abschnittsfokus und bewahrt bei verlinkten Vertiefungen den ursprünglichen Seiteneinstieg als Rückkehrziel. Die UI-Quelle liegt weiterhin im Portfolio; Inhalte und Oberfläche werden über die vorgesehenen Skripte abgeglichen. Die Veröffentlichung erfolgt gemeinsam mit Website-Release 1.0.55; die Prüfgrenzen bleiben erhalten.
+
+Die allgemeine Beschreibung auf Hauptseite und Copilot-Unterseite, README sowie HTML- und Markdown-Anleitung erklären die Ergänzungen mit konkreten Situationen: Formular per Sprachsteuerung bedienen, Antrag nach einer Pause fortsetzen und Angebote vergleichen. Die Herkunft ausgewählter Anregungen wird auf der Copilot-Seite und im README verständlich benannt. Das ist eine redaktionelle Überarbeitung, kein Nachweis bereits geprüfter Verständlichkeit mit der Zielgruppe.
+
 Release 0.2.27 vom 11. November 2026: Vollständiges Startpaket zum Kopieren oder Herunterladen; explizite Übergabe in den KI-Chat und Eingabegrenzen erklärt. Die enthaltenen Dateipfade sind Abschnittsnamen, keine bereitgestellten Dateien. Kein neuer dokumentierter Modelllauf.
 
 Release 0.2.26 vom 11. November 2026: Wissensbasis zu Prüfaufträgen, Autorensystemen und Projektarbeit erweitert; Darstellung und Linkvorschauen vereinheitlicht. Die Gegenproben umfassen 20 Fälle. Für die ergänzten Fälle liegt noch kein dokumentierter Modelllauf vor.
@@ -209,7 +215,7 @@ Die Dateien unter `patterns/` konkretisieren wiederkehrende Komponenten. Sie sin
 
 ## Stand der öffentlichen Einstiegsseite
 
-`index.html` ist eine statische Seite ohne Framework oder Tracking. Sie verwendet lokale Schriften und lokale Assets. Minimales JavaScript steuert die mobile Navigation, kopiert das erzeugte vollständige Startpaket und zeigt lokale Dokumente in nativen Dialogen. Die Anleitung wird vollständig aus `TUTORIAL.md` dargestellt, damit Website und Markdown-Set denselben Inhalt verwenden. Ohne JavaScript bleiben die Markdown-Dateien und `tutorial.html` normal erreichbar. Die Gestaltung orientiert sich an der reduzierten visuellen Sprache von sebastianjansen.com:
+`index.html` ist eine statische Seite ohne Framework oder Tracking. Sie verwendet lokale Schriften und lokale Assets. Minimales JavaScript steuert die mobile Navigation, kopiert das erzeugte vollständige Startpaket und zeigt lokale Dokumente in nativen Dialogen. Der Anleitungsdialog lädt die HTML-Anleitung aus `tutorial.html`; `TUTORIAL.md` ist die gesonderte Markdown-Fassung. Änderungen werden in beiden Fassungen inhaltlich abgeglichen. Ohne JavaScript bleiben die Markdown-Dateien und `tutorial.html` normal erreichbar. Die Gestaltung orientiert sich an der reduzierten visuellen Sprache von sebastianjansen.com:
 
 Damit die Markdown-Dialoge auch beim direkten Öffnen von `index.html` über `file://` funktionieren, enthält `assets/markdown-content.js` eine generierte lokale Kopie der Markdown-Dateien. Nach fachlichen Änderungen wird sie mit `node scripts/build-markdown-bundle.mjs` aktualisiert. Über HTTP(S) lädt die Seite weiterhin zuerst die jeweilige Markdown-Datei und verwendet den Bundle nur als Fallback.
 
@@ -250,10 +256,10 @@ Diese Prüfungen sind keine Konformitätsgarantie. NVDA/Firefox, VoiceOver/Safar
 
 - Repository: `https://github.com/deresjot/a11y-copilot`
 - Standardbranch: `main`
-- Aktueller funktionaler Stand: Version `0.2.21`; der jeweilige Git-Commit ist die verbindliche Revisionskennung.
+- Aktueller versionierter Stand: Version `0.2.28`; die Ergänzungen sind am Dokumentanfang benannt. Der jeweilige Git-Commit und lokale Diff bestimmen den tatsächlichen Arbeitsstand.
 - Sichtbarkeit: öffentlich
 - Lokaler Standalone-Build: `npm run build`; Ausgabe unter `dist/`
-- Portfolio-Integration: Website-Release `1.0.35` vom 11. Oktober 2026. Die Auslieferung erfolgt über den festgelegten SSH-Dienst und wird im Website-Repository dokumentiert.
+- Portfolio-Integration: Website-Release `1.0.55` vom 5. Dezember 2026. Veröffentlichung und Live-Nachweise werden im privaten Website-Repository dokumentiert. Die Auslieferung erfolgt über den festgelegten SSH-Dienst und wird im Website-Repository dokumentiert.
 
 ## Offene Veröffentlichungspunkte
 

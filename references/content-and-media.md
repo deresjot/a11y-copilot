@@ -25,3 +25,5 @@ Der Player selbst muss per Tastatur bedienbar, beschriftet, vergrößerbar und i
 ## Dokumente und Downloads
 
 Dateiformat, Größe und Sprache vor dem Download kenntlich zu machen ist nützliche Praxis. Ein PDF oder Office-Dokument braucht eine eigene Zugänglichkeitsprüfung. Eine zugängliche HTML-Fassung ist häufig robuster, hebt mögliche Verpflichtungen für das Downloadformat aber nicht automatisch auf.
+
+Aufgabenbezogene Fragen zu [Sprache](access-contexts.md#sprache-und-verständlichkeit) und [numerischen Informationen](access-contexts.md#numerische-informationen) ergänzen die Inhaltsprüfung.

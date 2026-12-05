@@ -2,6 +2,13 @@
 
 Die Einträge beschreiben die wesentlichen Änderungen für die Nutzung.
 
+## 0.2.28 – 2026-12-05
+
+- Beschreibung und Anleitung erklären den Nutzen mit alltagsnahen Beispielen und führen zu den neuen Arbeitshilfen.
+- Aufgabenbezogene Untersuchungsfragen zu Zugangsweisen, Wiederaufnahme, Sprache und Zahlen ergänzt; ausgewählte ACT-Ansätze mit dokumentierten Grenzen adaptiert.
+- Belegregeln präzisiert und Gegenproben erweitert. Neue Modellläufe stehen aus.
+- Dokumentdialog: Abschnittsfokus und Rückkehr zum Einstieg verbessert, externe Quellenlinks bleiben direkt nutzbar. Lange Quellen- und Codeangaben bleiben auf schmalen Bildschirmen lesbar.
+
 ## 0.2.27 – 2026-11-11
 
 - Vollständiges Startpaket zum Kopieren oder Herunterladen und verständlichere Anleitung für die Übergabe an einen KI-Chat.

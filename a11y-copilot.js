@@ -188,6 +188,7 @@ function renderMarkdown(markdown, baseUrl, target = mdBody) {
   let list = null;
   let code = null;
   let skippedDocumentTitle = false;
+  const headingSlugs = new Set();
   const flushParagraph = () => {
     if (!paragraph.length) return;
     const p = document.createElement('p');
@@ -214,6 +215,11 @@ function renderMarkdown(markdown, baseUrl, target = mdBody) {
       const level = Math.min(6, heading[1].length + 1);
       const h = document.createElement('h' + level);
       appendInline(h, heading[2], baseUrl);
+      const baseSlug = h.textContent.toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu, '').replaceAll(' ', '-');
+      let slug = baseSlug;
+      for (let suffix = 1; headingSlugs.has(slug); suffix++) slug = `${baseSlug}-${suffix}`;
+      headingSlugs.add(slug);
+      h.dataset.markdownAnchor = slug;
       fragment.append(h);
       continue;
     }
@@ -247,7 +253,10 @@ function renderMarkdown(markdown, baseUrl, target = mdBody) {
 async function openMarkdown(url, returnTarget = document.activeElement) {
   const documentUrl = new URL(url, location.href).href;
   currentDocumentUrl = documentUrl;
-  markdownReturnTarget = returnTarget instanceof HTMLElement ? returnTarget : null;
+  // Keep the original page trigger when following links inside the same dialog.
+  if (!mdDialog.open || !mdDialog.contains(returnTarget)) {
+    markdownReturnTarget = returnTarget instanceof HTMLElement ? returnTarget : null;
+  }
   currentMarkdown = '';
   copyMarkdownButton.disabled = true;
   copyStatus.textContent = '';
@@ -267,7 +276,17 @@ async function openMarkdown(url, returnTarget = document.activeElement) {
     mdTitle.textContent = firstHeading ? firstHeading[1] : documentUrl.split('/').pop();
     renderMarkdown(renderedMarkdown, documentUrl);
     mdBody.scrollTop = 0;
-    mdBody.focus();
+    let fragment = new URL(documentUrl).hash.slice(1);
+    try { fragment = decodeURIComponent(fragment); } catch { fragment = ''; }
+    const heading = [...mdBody.querySelectorAll('[data-markdown-anchor]')]
+      .find(element => element.dataset.markdownAnchor === fragment);
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'start' });
+    } else {
+      mdBody.focus();
+    }
   } catch (error) {
     if (!mdDialog.open || currentDocumentUrl !== documentUrl) return;
     mdTitle.textContent = 'Dokument konnte nicht geladen werden';
@@ -384,6 +403,7 @@ document.addEventListener('click', event => {
   }
   if (link.hasAttribute('download')) return;
   const url = new URL(link.href, location.href);
+  if (url.origin !== location.origin) return;
   if (!url.pathname.toLowerCase().endsWith('.md')) return;
   event.preventDefault();
   openMarkdown(url.href, link);

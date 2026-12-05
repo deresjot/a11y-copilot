@@ -1,10 +1,15 @@
 {
   "current": {
-    "version": "1.0.54",
-    "releasedOn": "2026-11-22",
-    "summary": "Aktuelles Porträt für Suchmaschinen und Linkvorschauen eindeutig hinterlegt; Bildbeschreibung aktualisiert."
+    "version": "1.0.55",
+    "releasedOn": "2026-12-05",
+    "summary": "a11y-copilot: neue Arbeitshilfen für unterschiedliche Zugangsweisen, verständlichere Anleitung und verbesserte Dokumentnavigation."
   },
   "history": [
+    {
+      "version": "1.0.55",
+      "releasedOn": "2026-12-05",
+      "summary": "a11y-copilot: neue Arbeitshilfen für unterschiedliche Zugangsweisen, verständlichere Anleitung und verbesserte Dokumentnavigation."
+    },
     {
       "version": "1.0.54",
       "releasedOn": "2026-11-22",

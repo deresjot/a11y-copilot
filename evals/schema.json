@@ -5,6 +5,7 @@
   "type": "object",
   "required": ["schemaVersion", "lastReviewed", "cases"],
   "properties": {
+    "$schema": { "const": "./schema.json" },
     "schemaVersion": { "type": "integer", "minimum": 1 },
     "lastReviewed": { "type": "string", "format": "date" },
     "cases": {

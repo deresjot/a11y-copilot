@@ -1,6 +1,6 @@
 # a11y-copilot
 
-`a11y-copilot` verbindet eine öffentlich einsehbare Wissensbasis mit KI-gestützter Qualitätssicherung für digitale Barrierefreiheit. Anweisungen, Fachwissen und Quellen unterstützen beim Analysieren, Planen und Bewerten von Tests. Du gibst sie einer KI zusammen mit einer konkreten Aufgabe und dem Material, das sie untersuchen soll.
+`a11y-copilot` hilft dir, digitale Angebote zugänglicher zu planen, zu gestalten und zu prüfen. Du findest hier Fachwissen, Quellen und Fragen für konkrete Aufgaben: etwa ein Formular verbessern, einen Antrag nach einer Pause fortsetzen oder Preise verständlich erklären. Du kannst selbst nachlesen oder das Wissen einer KI zusammen mit deiner Aufgabe und dem betroffenen Material mitgeben.
 
 Die KI kann damit Texte, Gestaltung, Code und Nutzungsschritte analysieren, Anforderungen und Lösungen vorschlagen und – mit dem nötigen Zugriff – Änderungen umsetzen und verfügbare Tests ausführen. Das Ergebnis muss anschließend im echten Produkt geprüft werden. Der Copilot garantiert weder Barrierefreiheit noch Konformität, ersetzt keinen vollständigen Audit oder Tests mit Menschen und leistet keine Rechtsberatung.
 
@@ -32,6 +32,10 @@ Die Entscheidungshilfe [KI und Selbstbestimmung](references/ai-and-self-determin
 
 Diese Aufteilung ist bewusst klein. Das Fachwissen soll nicht noch einmal im Skill, im README oder in Rollenpaketen gepflegt werden. Wenn eine Aussage geändert wird, gehört die Änderung in die Hauptquelle oder in genau eine zuständige Vertiefung.
 
+Die Arbeitshilfe [Aufgaben und Zugangsweisen](references/access-contexts.md) hilft dir, die Situation der Menschen mitzudenken: Lässt sich ein Formular per Sprachsteuerung ausfüllen? Bleibt eine Fehlermeldung bei starker Vergrößerung auffindbar? Kann jemand nach einer Pause weiterarbeiten? Daraus lassen sich Anforderungen, mögliche Verbesserungen und passende Prüfungen ableiten.
+
+Ausgewählte Anregungen stammen aus Microsofts Accessibility Considerations Toolkit. Ich habe sie fachlich geprüft, angepasst und mit eigenen Beispielen ergänzt. Sie helfen, mögliche Barrieren zu untersuchen; sie sind keine zusätzlichen verbindlichen Anforderungen. [Quellen und Grenzen](references/act-sources.md) sowie [Lizenz- und Herkunftshinweise](references/act-notices.md) machen die Auswahl nachvollziehbar.
+
 ## Lokal starten und bauen
 
 Das Projekt hat keine Laufzeit- oder Paketabhängigkeiten. `npm start` stellt es lokal unter `http://127.0.0.1:4180` bereit. `npm run build` erzeugt aus denselben lokalen Dateien den statisch deploybaren Ordner `dist/`. Die Ruleset-Konfiguration beschreibt Adapter, installiert aber bewusst keine Prüfengine; das konsumierende Projekt protokolliert seine tatsächliche Engine-Version und die ausgeführten Regel-IDs.
@@ -57,6 +61,8 @@ Das Projekt wird von [Sebastian Jansen](https://sebastianjansen.com/) gepflegt. 
 Dieses Repository ist derzeit öffentlich, aber es ist noch keine Lizenz festgelegt. Ohne eine Lizenz gelten die gesetzlichen Standardrechte; die öffentliche Sichtbarkeit räumt keine freie Weiterverwendung ein. Eine passende Open-Source-/Open-Content-Lizenz muss bewusst gewählt und als `LICENSE` ergänzt werden.
 
 Die Startseite verwendet lokale Dateien der Schriftfamilie Neue Machina aus sebastianjansen.com. Die Nutzungs- und Distributionsrechte für diese Fontdateien müssen ausdrücklich geprüft werden; eine spätere Projektlizenz schließt sie nicht automatisch ein. Bis zur Klärung sollte auch die öffentliche Repository-Sichtbarkeit bewusst bewertet werden.
+
+Für die ausgewählten ACT-Adaptionen gelten zusätzlich die [MIT- und W3C-Hinweise](references/act-notices.md). Sie ändern nicht die Lizenzlage des übrigen Projekts.
 
 Die Wortmarke verwendet lokal **Kiwi Soda** von jeti unter [CC BY 4.0](font/KiwiSoda-LICENSE.txt). Die erforderliche Namensnennung und die Herkunft der Fontdatei sind im Repository dokumentiert.
 
